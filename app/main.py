@@ -1,6 +1,7 @@
 """FastAPI app: serves the single-page front end and the JSON API."""
 from datetime import date
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, PlainTextResponse, StreamingResponse
@@ -25,10 +26,20 @@ class License(BaseModel):
     expires_on: date
 
 
+class Credit(BaseModel):
+    id: str = Field(min_length=1)
+    title: str = Field(min_length=1, max_length=200)
+    provider: str = ""
+    completed_on: date
+    hours: float = Field(gt=0, le=500, allow_inf_nan=False)
+    topics: list[str] = Field(min_length=1)
+    states_valid: Literal["any"] | list[str] = "any"
+
+
 class Profile(BaseModel):
     profession: str
     licenses: list[License]
-    credits: list[dict] = Field(default_factory=list)
+    credits: list[Credit] = Field(default_factory=list)
     today: date | None = None
 
 
@@ -56,12 +67,10 @@ def _run(p: Profile):
     cat = get_catalog()
     today = p.today or date.today()
     licenses = [{"state": lic.state, "expires_on": lic.expires_on.isoformat()} for lic in p.licenses]
-    try:
-        analysis = analyze(p.profession, licenses, p.credits, cat, today)
-    except (KeyError, ValueError, TypeError) as e:
-        raise HTTPException(422, f"Couldn't read one of your credits ({e}).")
-    plan = build_plan(analysis, p.profession, cat, p.credits)
-    return analysis, plan, licenses, today
+    credits = [c.model_dump(mode="json") for c in p.credits]
+    analysis = analyze(p.profession, licenses, credits, cat, today)
+    plan = build_plan(analysis, p.profession, cat, credits)
+    return analysis, plan, licenses, credits, today
 
 
 @app.get("/")
@@ -89,7 +98,7 @@ def meta():
 
 @app.post("/api/analyze")
 def analyze_endpoint(p: Profile):
-    analysis, plan, _, _ = _run(p)
+    analysis, plan, _, _, _ = _run(p)
     return {"analysis": analysis, "plan": plan}
 
 
@@ -113,8 +122,8 @@ async def parse_credits(file: UploadFile = File(...)):
 
 @app.post("/api/copilot")
 def copilot_endpoint(req: CopilotRequest):
-    analysis, plan, licenses, today = _run(req)
-    profile = {"profession": req.profession, "licenses": licenses, "credits": req.credits}
+    analysis, plan, licenses, credits, today = _run(req)
+    profile = {"profession": req.profession, "licenses": licenses, "credits": credits}
     mode = "live" if copilot.has_credentials() else "demo"
     stream = copilot.stream_answer(req.question, analysis, plan, profile, get_catalog(), today)
     return StreamingResponse(stream, media_type="text/plain; charset=utf-8",

@@ -69,3 +69,11 @@ def test_already_taken_course_not_recommended():
     taken = {c["title"].lower() for c in p["credits"]}
     for item in preset_plan("maya")["items"]:
         assert item["course"]["title"].lower() not in taken
+
+
+def test_course_taken_in_previous_cycle_is_recommended_again():
+    old = {"id": "o", "title": "Human Trafficking: Recognize & Respond", "provider": "x",
+           "completed_on": "2023-05-01", "hours": 2, "topics": ["human_trafficking"], "states_valid": "any"}
+    plan = plan_for("nursing", [{"state": "FL", "expires_on": "2027-09-30"}], [old])
+    assert plan["remaining_gaps"] == []
+    assert any(i["course"]["id"] == "n-trafficking" for i in plan["items"])

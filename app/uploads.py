@@ -2,6 +2,7 @@
 import csv
 import io
 import json
+import math
 from datetime import date
 
 from app.data import Catalog
@@ -25,7 +26,7 @@ def _to_credit(row: dict, n: int, catalog: Catalog) -> tuple[dict | None, str | 
         hours = float(row.get("hours"))
     except (TypeError, ValueError):
         hours = -1
-    if hours <= 0:
+    if not math.isfinite(hours) or hours <= 0:
         return None, "hours must be a positive number"
     try:
         completed = date.fromisoformat(str(row.get("completed_on") or "").strip())

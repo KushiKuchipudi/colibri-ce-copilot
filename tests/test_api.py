@@ -84,3 +84,17 @@ def test_index_served():
     r = client.get("/")
     assert r.status_code == 200
     assert "illustrative sample data" in r.text
+
+
+@pytest.mark.parametrize("bad_credit", [
+    {"completed_on": "2026-01-01", "hours": 2, "topics": ["general"]},                      # no title
+    {"title": 5, "completed_on": "2026-01-01", "hours": 2, "topics": ["general"]},          # non-string title
+    {"title": "A", "completed_on": "2026-01-01", "hours": "nan", "topics": ["general"]},    # NaN hours
+    {"title": "A", "completed_on": "2026-01-01", "hours": -5, "topics": ["general"]},       # negative hours
+    {"title": "A", "completed_on": "not-a-date", "hours": 2, "topics": ["general"]},        # bad date
+    {"title": "A", "completed_on": "2026-01-01", "hours": 2, "topics": "general"},          # topics not a list
+])
+def test_malformed_credit_is_422_not_500(bad_credit):
+    credits = [{"id": "x", **bad_credit}]
+    assert client.post("/api/analyze", json=body(credits=credits)).status_code == 422
+    assert client.post("/api/copilot", json=body(credits=credits, question="hi")).status_code == 422

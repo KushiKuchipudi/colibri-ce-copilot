@@ -46,3 +46,10 @@ def test_parse_json_list():
     credits, errors = parse_credits_json(text, CAT)
     assert errors == []
     assert credits[0]["states_valid"] == "any"
+
+
+def test_parse_csv_nan_hours_rejected():
+    text = HEADER + "Nan,X,2026-03-01,nan,general,any\nInf,X,2026-03-01,inf,general,any\nGood,X,2026-03-01,2,general,any\n"
+    credits, errors = parse_credits_csv(text, CAT)
+    assert [c["title"] for c in credits] == ["Good"]
+    assert len(errors) == 2

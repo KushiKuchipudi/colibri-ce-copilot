@@ -41,9 +41,11 @@ def _score(course: dict, need: dict) -> float:
 
 def build_plan(analysis: dict, profession: str, catalog: Catalog,
                credits: list[dict] = ()) -> dict:
-    """credits: the user's credits, used to skip courses they've already taken."""
+    """credits: the user's credits. Courses already counting this cycle aren't recommended again;
+    ones taken in an earlier cycle can be (CE is usually retaken every cycle)."""
     need = _needs(analysis)
-    taken = {c["title"].strip().lower() for c in credits}
+    counted = {cid for s in analysis["states"] for cid in s["counted_credit_ids"]}
+    taken = {c["title"].strip().lower() for c in credits if c["id"] in counted}
     pool = [c for c in catalog.courses
             if c["profession"] == profession and c["title"].strip().lower() not in taken]
     items = []

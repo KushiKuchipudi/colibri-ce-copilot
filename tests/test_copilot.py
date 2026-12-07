@@ -53,3 +53,14 @@ def test_fallback_unknown_question():
 
 def test_fallback_deadline_does_not_repeat_heading():
     assert ask("What's due first?").count("Florida (due") == 0
+
+
+def test_hours_left_does_not_double_count_topic_hours():
+    answer = ask("How many hours do I have left?")
+    assert "including" in answer and "plus" not in answer
+
+
+def test_hours_left_does_not_claim_full_coverage_with_remaining_gaps():
+    plan = {**PLAN, "remaining_gaps": [{"state": "FL", "topic_id": "human_trafficking", "hours": 2}]}
+    answer = fallback_answer("How many hours do I have left?", ANALYSIS, plan)
+    assert "closes all of it" not in answer

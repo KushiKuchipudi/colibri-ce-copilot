@@ -115,11 +115,19 @@ def _answer_hours_left(analysis, plan, question):
         if s["status"] == "complete":
             lines.append(f"• {s['state_name']}: done ({s['hours_have']:g}/{s['hours_required']} hours).")
         else:
-            lines.append(f"• {s['state_name']}: {s['total_gap']:g} hours short of the total "
-                         f"({s['hours_have']:g}/{s['hours_required']}), plus "
-                         f"{_fmt_hours(topic_hours)} of required topics.")
-    tail = (f"\n\nThe recommended plan closes all of it with {plan['total_hours']:g} hours "
-            f"of courses (${plan['total_price']:g}).") if plan["items"] else ""
+            short = (f"{s['total_gap']:g} hours short of the total "
+                     f"({s['hours_have']:g}/{s['hours_required']})")
+            if topic_hours:
+                short += (f", including {_fmt_hours(topic_hours)} of required topics" if s["total_gap"]
+                          else f"; total hours are met but {_fmt_hours(topic_hours)} of required topics remain")
+            lines.append(f"• {s['state_name']}: {short}.")
+    tail = ""
+    if plan["items"] and not plan["remaining_gaps"]:
+        tail = (f"\n\nThe recommended plan closes all of it with {plan['total_hours']:g} hours "
+                f"of courses (${plan['total_price']:g}).")
+    elif plan["items"]:
+        tail = ("\n\nThe recommended plan closes most of it, but some gaps can't be covered "
+                "from the current catalog.")
     return "\n".join(lines) + tail
 
 
