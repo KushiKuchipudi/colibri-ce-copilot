@@ -49,3 +49,7 @@ def test_fallback_consequence():
 
 def test_fallback_unknown_question():
     assert "Try asking" in ask("tell me a joke")
+
+
+def test_fallback_deadline_does_not_repeat_heading():
+    assert ask("What's due first?").count("Florida (due") == 0

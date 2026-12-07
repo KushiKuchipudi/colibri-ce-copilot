@@ -48,7 +48,7 @@ def _mentioned_state(question: str, analysis: dict) -> dict | None:
     return None
 
 
-def _describe_gaps(s: dict) -> str:
+def _describe_gaps(s: dict, heading: bool = True) -> str:
     if s["status"] == "complete":
         return f"{s['state_name']}: you're fully compliant. Nothing left to take this cycle."
     parts = []
@@ -58,8 +58,10 @@ def _describe_gaps(s: dict) -> str:
     if s["total_gap"] > 0:
         parts.append(f"{_fmt_hours(s['total_gap'])} short of the {s['hours_required']}-hour total "
                      f"({s['hours_have']:g} counted so far)")
-    return (f"{s['state_name']} (due {_fmt_date(s['expires_on'])}, {s['days_left']} days): "
-            + "; ".join(parts) + ".")
+    text = "; ".join(parts) + "."
+    if not heading:
+        return text[0].upper() + text[1:]
+    return f"{s['state_name']} (due {_fmt_date(s['expires_on'])}, {s['days_left']} days): " + text
 
 
 def _answer_deadline(analysis, plan, question):
@@ -75,7 +77,7 @@ def _answer_deadline(analysis, plan, question):
     if s["days_left"] < 0:
         lead = (f"{s['state_name']} is overdue: it expired {_fmt_date(s['expires_on'])}, "
                 f"{-s['days_left']} days ago.")
-    return lead + "\n\n" + _describe_gaps(s) + "\n\n" + _plan_line(plan, s["state"])
+    return lead + "\n\n" + _describe_gaps(s, heading=False) + "\n\n" + _plan_line(plan, s["state"])
 
 
 def _plan_line(plan, state):

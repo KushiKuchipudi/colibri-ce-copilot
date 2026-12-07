@@ -1,1 +1,79 @@
-<!doctype html><title>CE Copilot</title><footer>Rules are illustrative sample data — verify with your state board.</footer>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CE Compliance Copilot</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>CE Compliance <strong>Copilot</strong></span>
+      </a>
+      <div class="topbar-right" id="topbar-right"></div>
+    </div>
+  </header>
+
+  <main class="wrap" id="app" aria-live="polite">
+    <p class="loading">Loading…</p>
+  </main>
+
+  <footer class="wrap footer">
+    Rules are illustrative sample data — verify with your state board.
+    <span class="muted">· Prototype for Colibri Group</span>
+  </footer>
+
+  <!-- Copilot -->
+  <button class="copilot-fab" id="copilot-fab" hidden aria-controls="copilot">
+    <span aria-hidden="true">✦</span> Ask Copilot
+  </button>
+  <aside class="copilot" id="copilot" hidden aria-label="Compliance Copilot">
+    <div class="copilot-head">
+      <div>
+        <div class="copilot-title">Compliance Copilot</div>
+        <div class="copilot-sub" id="copilot-mode"></div>
+      </div>
+      <button class="icon-btn" id="copilot-close" aria-label="Close copilot">✕</button>
+    </div>
+    <div class="copilot-body" id="copilot-messages"></div>
+    <div class="copilot-chips" id="copilot-chips"></div>
+    <form class="copilot-input" id="copilot-form">
+      <input id="copilot-q" type="text" placeholder="Ask about your licenses…" autocomplete="off" maxlength="500">
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+  </aside>
+
+  <!-- Add credit dialog -->
+  <dialog id="add-dialog">
+    <form method="dialog" id="add-form" class="dialog-form">
+      <h3>Add a completed course</h3>
+      <label>Course title<input name="title" required maxlength="120"></label>
+      <div class="row2">
+        <label>Hours<input name="hours" type="number" min="0.5" step="0.5" required></label>
+        <label>Completed on<input name="completed_on" type="date" required></label>
+      </div>
+      <label>Provider<input name="provider" maxlength="80" placeholder="Optional"></label>
+      <fieldset>
+        <legend>Topics covered</legend>
+        <div class="checks" id="add-topics"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Valid in</legend>
+        <div class="checks" id="add-states"></div>
+      </fieldset>
+      <p class="form-error" id="add-error"></p>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn btn-primary" value="save" id="add-save">Add credit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
