@@ -1,0 +1,68 @@
+[
+  {
+    "profession": "nursing", "state": "FL", "state_name": "Florida", "license_label": "Registered Nurse",
+    "cycle_months": 24, "total_hours": 24,
+    "renewal_rule": "Every 2 years, by the end of the license's expiration month",
+    "mandatory_topics": [
+      {"topic_id": "medical_errors", "hours": 2},
+      {"topic_id": "fl_laws_rules", "hours": 2},
+      {"topic_id": "human_trafficking", "hours": 2},
+      {"topic_id": "recognizing_impairment", "hours": 2}
+    ],
+    "source_note": "Illustrative sample modeled on state board requirements"
+  },
+  {
+    "profession": "nursing", "state": "TX", "state_name": "Texas", "license_label": "Registered Nurse",
+    "cycle_months": 24, "total_hours": 20,
+    "renewal_rule": "Every 2 years, by the end of the birth month",
+    "mandatory_topics": [
+      {"topic_id": "nursing_jurisprudence", "hours": 2},
+      {"topic_id": "human_trafficking", "hours": 2}
+    ],
+    "source_note": "Illustrative sample modeled on state board requirements"
+  },
+  {
+    "profession": "nursing", "state": "CA", "state_name": "California", "license_label": "Registered Nurse",
+    "cycle_months": 24, "total_hours": 30,
+    "renewal_rule": "Every 2 years, on the license expiration date",
+    "mandatory_topics": [
+      {"topic_id": "implicit_bias", "hours": 1}
+    ],
+    "source_note": "Illustrative sample modeled on state board requirements"
+  },
+  {
+    "profession": "real_estate", "state": "TX", "state_name": "Texas", "license_label": "Sales Agent",
+    "cycle_months": 24, "total_hours": 18,
+    "renewal_rule": "Every 2 years, by the license expiration date",
+    "mandatory_topics": [
+      {"topic_id": "legal_update", "hours": 8},
+      {"topic_id": "contracts", "hours": 3}
+    ],
+    "source_note": "Illustrative sample modeled on state commission requirements"
+  },
+  {
+    "profession": "real_estate", "state": "FL", "state_name": "Florida", "license_label": "Sales Associate",
+    "cycle_months": 24, "total_hours": 14,
+    "renewal_rule": "Every 2 years, by March 31 or September 30",
+    "mandatory_topics": [
+      {"topic_id": "core_law", "hours": 3},
+      {"topic_id": "ethics", "hours": 3}
+    ],
+    "source_note": "Illustrative sample modeled on state commission requirements"
+  },
+  {
+    "profession": "real_estate", "state": "CA", "state_name": "California", "license_label": "Salesperson",
+    "cycle_months": 48, "total_hours": 45,
+    "renewal_rule": "Every 4 years, by the license expiration date",
+    "mandatory_topics": [
+      {"topic_id": "ethics", "hours": 3},
+      {"topic_id": "agency", "hours": 3},
+      {"topic_id": "trust_fund", "hours": 3},
+      {"topic_id": "fair_housing", "hours": 3},
+      {"topic_id": "risk_management", "hours": 3},
+      {"topic_id": "implicit_bias", "hours": 2},
+      {"topic_id": "management_supervision", "hours": 3}
+    ],
+    "source_note": "Illustrative sample modeled on state department requirements"
+  }
+]

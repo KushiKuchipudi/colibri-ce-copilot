@@ -1,0 +1,51 @@
+[
+  {
+    "id": "maya", "name": "Maya Chen", "title": "RN", "profession": "nursing",
+    "blurb": "Travel nurse licensed in 3 states, Florida renewal coming up",
+    "licenses": [
+      {"state": "FL", "expires_on": "2027-01-31"},
+      {"state": "TX", "expires_on": "2027-07-31"},
+      {"state": "CA", "expires_on": "2027-07-06"}
+    ],
+    "credits": [
+      {"id": "m1", "title": "Preventing Medical Errors", "provider": "Colibri Healthcare", "completed_on": "2025-09-10", "hours": 2, "topics": ["medical_errors"], "states_valid": "any"},
+      {"id": "m2", "title": "Human Trafficking (Texas-approved)", "provider": "Texas Hospital Assn.", "completed_on": "2025-10-02", "hours": 2, "topics": ["human_trafficking"], "states_valid": ["TX"]},
+      {"id": "m3", "title": "Texas Nursing Jurisprudence & Ethics", "provider": "Colibri Healthcare", "completed_on": "2025-11-15", "hours": 2, "topics": ["nursing_jurisprudence"], "states_valid": ["TX"]},
+      {"id": "m4", "title": "Pain Management & Opioid Safety", "provider": "Colibri Healthcare", "completed_on": "2026-01-20", "hours": 3, "topics": ["general"], "states_valid": "any"},
+      {"id": "m5", "title": "Infection Control Update", "provider": "Colibri Healthcare", "completed_on": "2026-03-05", "hours": 4, "topics": ["general"], "states_valid": "any"},
+      {"id": "m6", "title": "Sepsis: Early Recognition", "provider": "Hospital in-service", "completed_on": "2026-05-14", "hours": 3, "topics": ["general"], "states_valid": "any"},
+      {"id": "m7", "title": "Pharmacology Update", "provider": "Colibri Healthcare", "completed_on": "2026-08-22", "hours": 6, "topics": ["general"], "states_valid": "any"},
+      {"id": "m8", "title": "Cultural Competency in Nursing", "provider": "Colibri Healthcare", "completed_on": "2026-10-01", "hours": 2, "topics": ["general"], "states_valid": "any"},
+      {"id": "m9", "title": "Wound Care Fundamentals", "provider": "Hospital in-service", "completed_on": "2024-11-01", "hours": 4, "topics": ["general"], "states_valid": "any"}
+    ]
+  },
+  {
+    "id": "jordan", "name": "Jordan Reyes", "title": "Realtor", "profession": "real_estate",
+    "blurb": "Agent licensed in Texas and Florida, Texas renewal is close",
+    "licenses": [
+      {"state": "TX", "expires_on": "2027-02-28"},
+      {"state": "FL", "expires_on": "2027-09-30"}
+    ],
+    "credits": [
+      {"id": "j1", "title": "Texas Legal Update I", "provider": "Colibri Real Estate", "completed_on": "2025-06-12", "hours": 4, "topics": ["legal_update"], "states_valid": ["TX"]},
+      {"id": "j2", "title": "Fair Housing in Practice", "provider": "Colibri Real Estate", "completed_on": "2025-11-03", "hours": 3, "topics": ["fair_housing"], "states_valid": "any"},
+      {"id": "j3", "title": "Real Estate Finance Today", "provider": "Colibri Real Estate", "completed_on": "2026-02-10", "hours": 8, "topics": ["general"], "states_valid": "any"},
+      {"id": "j4", "title": "Florida Core Law", "provider": "Colibri Real Estate", "completed_on": "2026-04-22", "hours": 3, "topics": ["core_law"], "states_valid": ["FL"]}
+    ]
+  },
+  {
+    "id": "priya", "name": "Priya Nair", "title": "RN", "profession": "nursing",
+    "blurb": "California nurse who is fully compliant",
+    "licenses": [
+      {"state": "CA", "expires_on": "2027-10-31"}
+    ],
+    "credits": [
+      {"id": "p1", "title": "Implicit Bias in Healthcare", "provider": "Colibri Healthcare", "completed_on": "2026-01-15", "hours": 1, "topics": ["implicit_bias"], "states_valid": "any"},
+      {"id": "p2", "title": "Alzheimer's & Dementia Care", "provider": "Colibri Healthcare", "completed_on": "2026-02-01", "hours": 6, "topics": ["general"], "states_valid": "any"},
+      {"id": "p3", "title": "Pharmacology Update for Nurses", "provider": "Colibri Healthcare", "completed_on": "2026-04-10", "hours": 10, "topics": ["general"], "states_valid": "any"},
+      {"id": "p4", "title": "Nursing Documentation Essentials", "provider": "Colibri Healthcare", "completed_on": "2026-06-20", "hours": 5, "topics": ["general"], "states_valid": "any"},
+      {"id": "p5", "title": "Infection Control Update", "provider": "Colibri Healthcare", "completed_on": "2026-08-08", "hours": 4, "topics": ["general"], "states_valid": "any"},
+      {"id": "p6", "title": "Sepsis: Early Recognition", "provider": "Colibri Healthcare", "completed_on": "2026-10-02", "hours": 4, "topics": ["general"], "states_valid": "any"}
+    ]
+  }
+]
