@@ -9,7 +9,6 @@
     ],
     "credits": [
       {"id": "m1", "title": "Preventing Medical Errors", "provider": "Colibri Healthcare", "completed_on": "2025-09-10", "hours": 2, "topics": ["medical_errors"], "states_valid": "any"},
-      {"id": "m2", "title": "Human Trafficking (Texas-approved)", "provider": "Texas Hospital Assn.", "completed_on": "2025-10-02", "hours": 2, "topics": ["human_trafficking"], "states_valid": ["TX"]},
       {"id": "m3", "title": "Texas Nursing Jurisprudence & Ethics", "provider": "Colibri Healthcare", "completed_on": "2025-11-15", "hours": 2, "topics": ["nursing_jurisprudence"], "states_valid": ["TX"]},
       {"id": "m4", "title": "Pain Management & Opioid Safety", "provider": "Colibri Healthcare", "completed_on": "2026-01-20", "hours": 3, "topics": ["general"], "states_valid": "any"},
       {"id": "m5", "title": "Infection Control Update", "provider": "Colibri Healthcare", "completed_on": "2026-03-05", "hours": 4, "topics": ["general"], "states_valid": "any"},

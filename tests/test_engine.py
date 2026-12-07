@@ -29,7 +29,7 @@ def test_maya_preset_statuses():
     s = by_state(run("maya"))
     assert s["FL"]["status"] == "at_risk"
     assert s["FL"]["days_left"] == 56
-    assert s["TX"]["status"] == "complete"
+    assert s["TX"]["status"] == "on_track"
     assert s["CA"]["status"] == "on_track"
 
 
@@ -80,7 +80,7 @@ def test_overdue_and_boundary():
 def test_summary_next_deadline():
     summary = run("maya")["summary"]
     assert summary["next_deadline"]["state"] == "FL"
-    assert summary["needs_action"] == 2
+    assert summary["needs_action"] == 3
     assert summary["total"] == 3
 
 
