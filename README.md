@@ -21,15 +21,26 @@ It helps a nurse or real estate agent licensed in up to three states see, on one
 
 ---
 
-## Why I built this
+## The problem I found
 
-My mentor at Colibri asked me to build a project for Colibri using Claude and Superpowers, to show how well I can work with these tools.
+As an MBA business analyst, I look for places where a customer's problem and a business opportunity are the same thing. I found one in Colibri's world.
 
-I chose a real problem from Colibri's world. Nurses and real estate agents licensed in several states face different renewal rules in every state: different total hours, different required topics and different deadlines. Many track this by hand. Colibri sells the continuing-education (CE) courses that satisfy these rules, so a tool that shows each professional their exact gaps, and the courses that close them, helps the customer and the business.
+Nurses and real estate agents licensed in several states face different renewal rules in every state: different total hours, different required topics and different deadlines. Many track this by hand, and one missed requirement can put a license at risk. Colibri sells the continuing-education (CE) courses that satisfy these rules. So the gap a professional is worried about is exactly the course Colibri can offer them.
 
-## How I built it
+## The solution, and why it's realistic
 
-I used **Claude Code** as my developer and **Superpowers** as the process. Superpowers is a set of workflow skills that makes Claude work like a disciplined engineering team: clarify first, then plan, test and review, instead of jumping straight to code. My role was product owner and reviewer. I defined the problem, made the product decisions, directed the build and tested the result.
+I designed a tool that shows each professional, on one screen, where they stand in every state and which Colibri courses close their gaps. Courses that count in several states are flagged as the best value. I judged this realistic because:
+
+- **It uses data Colibri already has:** state requirements and its own course catalog.
+- **It asks little of the customer:** enter your licenses and completed courses, and get answers.
+- **It serves both sides:** professionals stay compliant with less effort, and Colibri recommends the right course at the moment of need.
+- **It keeps AI accurate where accuracy matters:** a rules engine calculates every status, and the AI only explains those results.
+
+## How I built it with AI
+
+I wanted to show that a business analyst can take an idea from problem to working product with AI, not just a slide deck. I used **Claude Code** as my developer and **Superpowers** as the process. Superpowers is a set of workflow skills that makes Claude work like a disciplined engineering team: clarify the requirements, write a spec, plan, test and review, instead of jumping straight to code.
+
+My role was the one I'd play on any project: business analyst and product owner. I defined the problem, set the requirements and scope, made the product decisions, directed the build and tested the result.
 
 | Stage | What happened | Evidence |
 |---|---|---|
