@@ -64,3 +64,27 @@ def test_hours_left_does_not_claim_full_coverage_with_remaining_gaps():
     plan = {**PLAN, "remaining_gaps": [{"state": "FL", "topic_id": "human_trafficking", "hours": 2}]}
     answer = fallback_answer("How many hours do I have left?", ANALYSIS, plan)
     assert "closes all of it" not in answer
+
+
+def _stream(monkeypatch, claude):
+    from app import copilot
+    monkeypatch.setattr(copilot, "has_credentials", lambda: True)
+    monkeypatch.setattr(copilot, "_claude_stream", claude)
+    return "".join(copilot.stream_answer("What's due first?", ANALYSIS, PLAN, MAYA, CAT, TODAY))
+
+
+def test_failed_live_call_is_labelled_as_builtin_answer(monkeypatch):
+    from app import copilot
+
+    def boom(*a, **k):
+        raise RuntimeError("network down")
+    out = _stream(monkeypatch, boom)
+    assert out.startswith(copilot.FALLBACK_NOTICE)
+    assert "Florida" in out
+
+
+def test_successful_live_call_has_no_fallback_notice(monkeypatch):
+    from app import copilot
+    out = _stream(monkeypatch, lambda *a, **k: iter(["Florida first."]))
+    assert out == "Florida first."
+    assert copilot.FALLBACK_NOTICE not in out

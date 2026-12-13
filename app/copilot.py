@@ -168,7 +168,8 @@ professional understand their continuing-education (CE) status across their stat
 Today's date is {today}.
 
 Ground every answer in the data below. It was computed by the app and is the source of truth:
-- Quote hours, dates and day counts exactly as given. Never recompute or estimate them.
+- Use the hours, dates and day counts given. Never recompute or estimate them. Write whole \
+hours without decimals (24 hours, not 24.0) and dates like 31 Jan 2027.
 - Recommend only courses that appear in the recommended plan or the catalog below.
 - If the data doesn't answer the question, say so briefly.
 - Keep answers short (under 150 words), friendly and plain-spoken. Use short bullet lists when \
@@ -225,6 +226,9 @@ def _claude_stream(system: str, question: str) -> Iterator[str]:
         yield from stream.text_stream
 
 
+FALLBACK_NOTICE = "(Claude isn't reachable right now, so this is a built-in answer.)\n\n"
+
+
 def stream_answer(question: str, analysis: dict, plan: dict, profile: dict,
                   catalog: Catalog, today: date) -> Iterator[str]:
     """Yields answer text. Falls back to the scripted answer on any problem."""
@@ -239,4 +243,6 @@ def stream_answer(question: str, analysis: dict, plan: dict, profile: dict,
     except Exception:  # any API/network/auth problem: the demo must keep working
         if sent_any:
             yield "\n\n(Connection to the AI service was interrupted. Here's the quick answer.)\n\n"
+        else:
+            yield FALLBACK_NOTICE
         yield fallback_answer(question, analysis, plan)

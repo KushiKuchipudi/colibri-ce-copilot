@@ -463,6 +463,23 @@ function addMessage(role, text) {
   return div;
 }
 
+// Light formatting for Copilot answers: bold, italics and bullet lists. Text is escaped first.
+function renderAnswer(text) {
+  const inline = s => esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>");
+  const out = [];
+  let list = null;
+  for (const line of text.split("\n")) {
+    const item = line.match(/^\s*[-•]\s+(.*)$/);
+    if (item) { (list ??= []).push(`<li>${inline(item[1])}</li>`); continue; }
+    if (list) { out.push(`<ul>${list.join("")}</ul>`); list = null; }
+    if (line.trim()) out.push(`<p>${inline(line)}</p>`);
+  }
+  if (list) out.push(`<ul>${list.join("")}</ul>`);
+  return out.join("");
+}
+
 function setMode(live) {
   $("#copilot-mode").innerHTML = live
     ? `<span class="live">Live · Claude</span>`
@@ -490,7 +507,10 @@ async function ask(question) {
       bubble.textContent += decoder.decode(value, { stream: true });
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
+    // The server says so when Claude couldn't answer and a built-in answer was used.
+    if (bubble.textContent.startsWith("(Claude isn't reachable") || bubble.textContent.includes("(Connection to the AI service was interrupted")) setMode(false);
     if (!bubble.textContent.trim()) bubble.textContent = "Sorry, I couldn't come up with an answer. Try rephrasing?";
+    else bubble.innerHTML = renderAnswer(bubble.textContent);
   } catch (e) {
     bubble.textContent = `Sorry, something went wrong: ${e.message}`;
   } finally {

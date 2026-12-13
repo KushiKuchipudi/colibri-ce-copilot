@@ -1,4 +1,5 @@
 """FastAPI app: serves the single-page front end and the JSON API."""
+import os
 from datetime import date
 from pathlib import Path
 from typing import Literal
@@ -16,6 +17,10 @@ from app.uploads import SAMPLE_CSV, parse_credits_csv, parse_credits_json
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
 MAX_STATES = 3
+# Live Claude answers allowed per day (protects the API key's credit on a public link).
+DAILY_LIMIT = int(os.environ.get("COPILOT_DAILY_LIMIT", "100"))
+LIMIT_NOTICE = "(Today's live AI limit has been reached, so this is a built-in answer.)\n\n"
+_usage: dict[str, int] = {}
 
 app = FastAPI(title="CE Compliance Copilot")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -44,7 +49,7 @@ class Profile(BaseModel):
 
 
 class CopilotRequest(Profile):
-    question: str
+    question: str = Field(min_length=1, max_length=500)
 
 
 def _validate(p: Profile) -> None:
@@ -75,7 +80,7 @@ def _run(p: Profile):
 
 @app.get("/")
 def index():
-    return FileResponse(STATIC / "index.html")
+    return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/meta")
@@ -120,12 +125,26 @@ async def parse_credits(file: UploadFile = File(...)):
     return {"credits": credits, "errors": errors}
 
 
+def _take_quota() -> bool:
+    day = date.today().isoformat()
+    used = _usage.get(day, 0)
+    if used >= DAILY_LIMIT:
+        return False
+    _usage.clear()
+    _usage[day] = used + 1
+    return True
+
+
 @app.post("/api/copilot")
 def copilot_endpoint(req: CopilotRequest):
     analysis, plan, licenses, credits, today = _run(req)
     profile = {"profession": req.profession, "licenses": licenses, "credits": credits}
-    mode = "live" if copilot.has_credentials() else "demo"
-    stream = copilot.stream_answer(req.question, analysis, plan, profile, get_catalog(), today)
+    if not copilot.has_credentials():
+        mode, stream = "demo", copilot.stream_answer(req.question, analysis, plan, profile, get_catalog(), today)
+    elif _take_quota():
+        mode, stream = "live", copilot.stream_answer(req.question, analysis, plan, profile, get_catalog(), today)
+    else:
+        mode, stream = "demo", iter([LIMIT_NOTICE + copilot.fallback_answer(req.question, analysis, plan)])
     return StreamingResponse(stream, media_type="text/plain; charset=utf-8",
                              headers={"X-Copilot-Mode": mode})
 

@@ -1,0 +1,14 @@
+# Render blueprint: one free web service running the FastAPI app.
+services:
+  - type: web
+    name: ce-copilot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/meta
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false   # entered privately in the Render dashboard, never stored in the repo
+      - key: COPILOT_DAILY_LIMIT
+        value: "100"

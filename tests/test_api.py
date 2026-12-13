@@ -98,3 +98,26 @@ def test_malformed_credit_is_422_not_500(bad_credit):
     credits = [{"id": "x", **bad_credit}]
     assert client.post("/api/analyze", json=body(credits=credits)).status_code == 422
     assert client.post("/api/copilot", json=body(credits=credits, question="hi")).status_code == 422
+
+
+def test_index_is_not_cached():
+    # Browsers must re-check the page so they pick up new versions of the app.
+    assert client.get("/").headers.get("cache-control") == "no-cache"
+
+
+def test_copilot_rejects_overlong_question():
+    r = client.post("/api/copilot", json=body(question="x" * 501))
+    assert r.status_code == 422
+
+
+def test_daily_limit_switches_to_builtin_answers(monkeypatch):
+    from app import main
+    calls = []
+    monkeypatch.setattr(copilot, "has_credentials", lambda: True)
+    monkeypatch.setattr(copilot, "_claude_stream", lambda *a, **k: calls.append(1) or iter(["Live answer."]))
+    monkeypatch.setattr(main, "DAILY_LIMIT", 2)
+    monkeypatch.setattr(main, "_usage", {})
+    modes = [client.post("/api/copilot", json=body(question="What's due first?")).headers["x-copilot-mode"]
+             for _ in range(3)]
+    assert modes == ["live", "live", "demo"]
+    assert len(calls) == 2

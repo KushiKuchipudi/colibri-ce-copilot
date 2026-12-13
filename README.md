@@ -29,12 +29,27 @@ Run the tests:
 
 ### Turn on the live AI copilot (optional)
 
-Without credentials, the copilot runs in **demo mode** and answers from built-in templates. To use Claude, do one of the following before starting the server:
+Without credentials, the copilot runs in **demo mode** and answers from built-in templates. To use Claude, put your API key in a file named `.env.local` in the project folder (it is git-ignored, so the key never gets committed):
 
-- Sign in with the Anthropic CLI: `ant auth login`
-- Set a key: `export ANTHROPIC_API_KEY=...`
+```
+ANTHROPIC_API_KEY=sk-ant-...
+```
+
+Then start the server with that file:
+
+```bash
+.venv/bin/uvicorn app.main:app --port 8000 --env-file .env.local
+```
+
+The copilot badge shows **Live · Claude**. If Claude can't be reached, the answer says it's a built-in answer and the badge switches back to Demo.
 
 The model defaults to `claude-opus-5-5`. Set `COPILOT_MODEL` to change it. If the API is unreachable, the app falls back to demo answers automatically.
+
+### Host it online (Render)
+
+`render.yaml` deploys the app as a free Render web service. In Render, choose **New → Blueprint**, connect this repository, and enter `ANTHROPIC_API_KEY` when asked. The key is stored only in Render, never in the repo.
+
+On a public link, live Claude answers are capped at `COPILOT_DAILY_LIMIT` per day (default 100); after that the copilot uses built-in answers. Questions are limited to 500 characters. A free Render service sleeps when idle, so the first visit can take about a minute.
 
 ## 2-minute demo script
 

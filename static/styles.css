@@ -177,6 +177,11 @@ tr.unused td { color: var(--muted); }
 .msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
 .msg.bot { align-self: flex-start; background: var(--info-soft); border-bottom-left-radius: 4px; }
 .msg.bot.typing::after { content: "▍"; animation: blink 1s steps(1) infinite; color: var(--muted); }
+.msg.bot:has(p) { white-space: normal; }
+.msg.bot p { margin: 0 0 8px; }
+.msg.bot p:last-child, .msg.bot ul:last-child { margin-bottom: 0; }
+.msg.bot ul { margin: 0 0 8px; padding-left: 18px; }
+.msg.bot li { margin: 2px 0; }
 @keyframes blink { 50% { opacity: 0; } }
 .copilot-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 16px 10px; }
 .copilot-chips button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 11px; font-size: 12.5px; cursor: pointer; color: var(--ink-2); }
